@@ -12,6 +12,7 @@ pub mod room;
 pub mod sampler;
 pub mod snapshot;
 pub mod system;
+pub mod titles;
 
 pub use process::{ProcessInfo, ProcessSource};
 pub use sampler::Sampler;
