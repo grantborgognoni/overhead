@@ -1,0 +1,45 @@
+[workspace]
+resolver = "3"
+members = ["crates/core"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+license = "MIT"
+authors = ["Grant Borgognoni"]
+repository = "https://github.com/grantborgognoni/overhead"
+homepage = "https://github.com/grantborgognoni/overhead"
+
+[workspace.dependencies]
+overhead-core = { path = "crates/core" }
+anyhow = "1.0.105"
+ctrlc = { version = "3.5.3", features = ["termination"] }
+clap = { version = "4.6.10", features = ["derive"] }
+libc = "0.2.191"
+libproc = "0.15.0"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+shlex = "2.0.1"
+specta = { version = "=2.0.0-rc.28", features = ["derive"] }
+specta-typescript = "=0.0.15"
+sysinfo = { version = "0.40.5", default-features = false, features = ["system"] }
+tauri = { version = "2.13.0", features = ["tray-icon", "image-png"] }
+tauri-build = { version = "2.8.0", features = [] }
+tauri-plugin-autostart = "2.7.0"
+tauri-specta = { version = "=2.0.0-rc.29", features = ["derive", "typescript"] }
+tempfile = "3.27.0"
+thiserror = "2.0.21"
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "warn"
+dbg_macro = "deny"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true

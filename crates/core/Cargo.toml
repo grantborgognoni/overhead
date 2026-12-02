@@ -1,0 +1,34 @@
+[package]
+name = "overhead-core"
+description = "Attribute every process to the AI coding agent session that started it."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[features]
+default = []
+specta = ["dep:specta"]
+# The stress harness's pretend machine. Never in a release build.
+sim = []
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+shlex.workspace = true
+specta = { workspace = true, optional = true }
+sysinfo.workspace = true
+
+[target.'cfg(target_os = "macos")'.dependencies]
+libc.workspace = true
+libproc.workspace = true
+
+
+[lints]
+workspace = true

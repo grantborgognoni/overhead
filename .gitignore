@@ -1,0 +1,7 @@
+/target
+.DS_Store
+node_modules/
+/build
+/.svelte-kit
+/src-tauri/gen/schemas
+/src-tauri/binaries
