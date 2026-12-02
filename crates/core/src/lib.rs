@@ -2,4 +2,17 @@
 //! tipping over. It knows which agent session started every process, holds
 //! heavy commands until there's room, and pauses commands that run away.
 
+pub mod attribution;
 pub mod category;
+pub mod commands;
+pub mod jobs;
+pub mod process;
+pub mod reclaim;
+pub mod room;
+pub mod sampler;
+pub mod snapshot;
+pub mod system;
+
+pub use process::{ProcessInfo, ProcessSource};
+pub use sampler::Sampler;
+pub use snapshot::Snapshot;
