@@ -1,0 +1,106 @@
+name: Release
+
+# Builds the universal macOS .dmg and attaches it to the GitHub Release for
+# the tag. Release Please calls this with the tag it published. A tag pushed
+# by hand runs it too: create-release makes the release first.
+on:
+  push:
+    tags: ['v*']
+  workflow_call:
+    inputs:
+      tag:
+        description: The version tag to build, such as v0.2.0
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  # Skipped when Release Please calls this workflow: the ref is then main, not
+  # a tag, and Release Please has already published the release.
+  create-release:
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release view "$TAG" >/dev/null 2>&1 ||
+            gh release create "$TAG" --verify-tag --title "Overhead $TAG" \
+              --notes "The build isn't signed, so macOS asks you to confirm the first launch. The README says how."
+
+  macos:
+    name: macOS (universal .dmg)
+    needs: create-release
+    if: ${{ !cancelled() && needs.create-release.result != 'failure' }}
+    runs-on: macos-15
+    timeout-minutes: 60
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+          persist-credentials: false
+
+      # Installs the toolchain and components named in rust-toolchain.toml.
+      - name: Install Rust
+        run: |
+          rustup toolchain install
+          rustup target add aarch64-apple-darwin x86_64-apple-darwin
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+
+      - run: npm ci --ignore-scripts
+
+      # The app ships the command-line tool as its hook. Each architecture's
+      # build needs its own copy, and the universal bundle needs both in one.
+      - name: Build the bundled command-line tool
+        run: |
+          mkdir -p src-tauri/binaries
+          for target in aarch64-apple-darwin x86_64-apple-darwin; do
+            cargo build --release --locked -p overhead-cli --target "$target"
+            cp "target/$target/release/overhead" "src-tauri/binaries/overhead-cli-$target"
+          done
+          lipo -create -output src-tauri/binaries/overhead-cli-universal-apple-darwin \
+            src-tauri/binaries/overhead-cli-aarch64-apple-darwin \
+            src-tauri/binaries/overhead-cli-x86_64-apple-darwin
+
+      # Uploads to the release for the tag.
+      - id: tauri
+        uses: tauri-apps/tauri-action@1deb371b0cd8bd54025b384f1cd735e725c4060f # v1.0.0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tagName: ${{ inputs.tag || github.ref_name }}
+          args: --target universal-apple-darwin --bundles dmg --config src-tauri/tauri.bundle.conf.json -- --locked
+
+      # artifactPaths is a JSON array. It lists the .app folder, which isn't uploaded.
+      - name: List the installers
+        id: files
+        env:
+          PATHS: ${{ steps.tauri.outputs.artifactPaths }}
+        run: |
+          {
+            echo 'paths<<EOF'
+            jq -r '.[] | select(endswith(".app") | not)' <<<"$PATHS"
+            echo EOF
+          } >> "$GITHUB_OUTPUT"
+
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: ${{ steps.files.outputs.paths }}

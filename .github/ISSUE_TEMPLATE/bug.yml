@@ -1,0 +1,17 @@
+name: Bug report
+description: Something doesn't work
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected and what happened instead. Replace real paths with made-up ones.
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Overhead version and OS
+    validations:
+      required: true
