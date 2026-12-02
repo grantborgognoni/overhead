@@ -1,0 +1,12 @@
+{
+  "//": "Used only by vitest: the app's tsconfig extends $app/tsconfig, which the test transform can't resolve.",
+  "compilerOptions": {
+    "target": "esnext",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "verbatimModuleSyntax": true,
+    "allowImportingTsExtensions": true,
+    "noEmit": true
+  }
+}

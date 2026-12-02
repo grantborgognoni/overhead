@@ -1,0 +1,18 @@
+/* The development preview draws the desktop, the window frame and a menu bar. */
+html.framed { --desk: #dfe3ea; --desk-2: #c9d0db; }
+html.framed[data-theme='dark'] { --desk: #1b1e24; --desk-2: #10131a; }
+html.framed, html.framed body { background: linear-gradient(160deg, var(--desk), var(--desk-2)); min-height: 100vh; height: auto; }
+.stage { padding: 40px; display: flex; justify-content: center; align-items: flex-start; }
+html.framed .window { border-radius: 12px; box-shadow: var(--shadow); }
+.lights i { width: 12px; height: 12px; border-radius: 50%; display: block; box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.15); }
+.lights i:nth-child(1) { background: #ff5f57; } .lights i:nth-child(2) { background: #febc2e; } .lights i:nth-child(3) { background: #28c840; }
+.desk-wall { min-height: 100vh; background: radial-gradient(circle at 20% 30%, #f6b26b 0, transparent 40%), radial-gradient(circle at 80% 70%, #6fa8dc 0, transparent 45%), linear-gradient(160deg, #a7b8cc, #6f86a3); position: relative; }
+:root[data-theme='dark'] .desk-wall { background: radial-gradient(circle at 20% 30%, #6b3f1a 0, transparent 40%), radial-gradient(circle at 80% 70%, #1f3a5f 0, transparent 45%), linear-gradient(160deg, #27303d, #141922); }
+.menubar { height: 26px; display: flex; align-items: center; justify-content: flex-end; gap: 10px; padding: 0 12px; background: rgba(255, 255, 255, 0.5); backdrop-filter: blur(20px); font-size: 13px; font-weight: 500; color: #1d1d1f; }
+:root[data-theme='dark'] .menubar { background: rgba(20, 20, 22, 0.55); color: #f2f2f4; }
+.mb-item { display: flex; align-items: center; gap: 5px; padding: 1px 7px; border-radius: 5px; height: 22px; }
+.mb-item.active { background: rgba(0, 0, 0, 0.12); }
+:root[data-theme='dark'] .mb-item.active { background: rgba(255, 255, 255, 0.2); }
+.mb-item svg { width: 15px; height: 15px; }
+html.framed .popover-panel { position: absolute; top: 31px; left: 180px; background: var(--vibrant); backdrop-filter: blur(40px) saturate(1.8); border-radius: 12px; box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.2), 0 12px 40px rgba(0, 0, 0, 0.25); }
+:root[data-theme='dark'] .framed .popover-panel, html.framed[data-theme='dark'] .popover-panel { box-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.15), 0 12px 40px rgba(0, 0, 0, 0.5); }

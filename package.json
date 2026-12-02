@@ -1,0 +1,40 @@
+{
+  "name": "overhead",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Run more AI coding agents at once without freezing your machine.",
+  "homepage": "https://github.com/grantborgognoni/overhead",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/grantborgognoni/overhead.git"
+  },
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build",
+    "preview": "vite preview",
+    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
+    "tauri": "tauri",
+    "sidecar": "cargo build --release --locked -p overhead-cli && mkdir -p src-tauri/binaries && cp target/release/overhead \"src-tauri/binaries/overhead-cli-$(rustc -vV | sed -n 's/^host: //p')\"",
+    "bundle": "npm run sidecar && tauri build --config src-tauri/tauri.bundle.conf.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "2.13.0"
+  },
+  "devDependencies": {
+    "@sveltejs/adapter-static": "4.0.1",
+    "@sveltejs/kit": "3.4.1",
+    "@sveltejs/vite-plugin-svelte": "7.3.2",
+    "@tauri-apps/cli": "2.13.0",
+    "svelte": "5.59.2",
+    "svelte-check": "4.7.9",
+    "typescript": "6.0.3",
+    "vite": "8.4.0",
+    "vitest": "5.1.2"
+  },
+  "imports": {
+    "#lib/*": "./src/lib/*"
+  }
+}
