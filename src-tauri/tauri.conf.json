@@ -29,7 +29,12 @@
   },
   "bundle": {
     "active": true,
-    "targets": ["app", "dmg", "appimage", "deb"],
+    "targets": [
+      "app",
+      "dmg",
+      "appimage",
+      "deb"
+    ],
     "category": "DeveloperTool",
     "shortDescription": "Run more AI coding agents at once without freezing your machine",
     "icon": [
