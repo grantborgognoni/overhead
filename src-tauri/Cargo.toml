@@ -1,0 +1,39 @@
+[package]
+name = "overhead-app"
+description = "The Overhead desktop app."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+publish = false
+
+[lib]
+name = "overhead_app"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build.workspace = true
+
+[dependencies]
+ctrlc.workspace = true
+overhead-core = { workspace = true, features = ["specta"] }
+serde.workspace = true
+# Keeps the key order of the Claude Code settings file it edits.
+serde_json = { workspace = true, features = ["preserve_order"] }
+specta.workspace = true
+specta-typescript.workspace = true
+sysinfo.workspace = true
+# The private API lets the menu bar popover be translucent on macOS.
+tauri = { workspace = true, features = ["macos-private-api"] }
+tauri-plugin-autostart.workspace = true
+tauri-specta.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true
