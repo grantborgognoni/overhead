@@ -1,0 +1,33 @@
+[package]
+name = "overhead-cli"
+description = "Command-line interface for Overhead."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+
+[[bin]]
+name = "overhead"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+clap.workspace = true
+ctrlc.workspace = true
+overhead-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[features]
+# The stress harness's pretend machine. The app's sidecar builds without it.
+sim = ["overhead-core/sim"]
+
+[dev-dependencies]
+# The hook tests run against a pretend machine.
+overhead-core = { workspace = true, features = ["sim"] }
+
+[lints]
+workspace = true
