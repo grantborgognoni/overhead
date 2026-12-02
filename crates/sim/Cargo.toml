@@ -1,0 +1,24 @@
+[package]
+name = "overhead-sim"
+description = "A stress harness for Overhead that runs on a pretend machine."
+version = "0.0.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+publish = false
+
+[[bin]]
+name = "overhead-sim"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+clap.workspace = true
+overhead-core = { workspace = true, features = ["sim"] }
+serde_json.workspace = true
+
+[lints]
+workspace = true
