@@ -8,12 +8,14 @@ pub mod commands;
 pub mod hold;
 pub mod jobs;
 pub mod ledger;
+pub mod pause;
 pub mod process;
 pub mod reclaim;
 pub mod room;
 pub mod sampler;
 pub mod snapshot;
 pub mod system;
+pub mod timeline;
 pub mod titles;
 
 pub use process::{ProcessInfo, ProcessSource};
